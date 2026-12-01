@@ -1,0 +1,31 @@
+name: Test VerseOS ISO
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Build run id holding the ISO artifact"
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verseos-iso-parts
+          path: in
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+      - name: Boot and check
+        run: bash build/test-iso.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verseos-test-shots
+          path: out-shots/*
