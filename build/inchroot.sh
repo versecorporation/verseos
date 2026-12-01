@@ -1,0 +1,73 @@
+#!/bin/bash
+# Runs inside the extracted Linux Mint live filesystem.
+set -ex
+export DEBIAN_FRONTEND=noninteractive
+B=/tmp/verseos
+apt-get update
+# light for 4 GB RAM: drop heavy extras (ignore if absent)
+for p in thunderbird hexchat pidgin transmission-gtk rhythmbox libreoffice-common celluloid drawing warpinator; do
+  apt-get purge -y "$p"'*' || true
+done
+dpkg --add-architecture i386 || true
+apt-get update
+apt-get install -y --no-install-recommends wine wine64 libwine fonts-wine winbind cabextract || true
+apt-get install -y wine32:i386 || true
+apt-get install -y plymouth plymouth-themes git || true
+# icon theme: Win11 (Fluent-inspired, GPL-3) as base for VerseOS icons
+git clone --depth 1 https://github.com/yeyushengfan258/Win11-icon-theme /tmp/w11
+(cd /tmp/w11 && ./install.sh -a -t blue)
+# branding
+A=$B/branding/assets
+mkdir -p /usr/share/backgrounds/verseos /usr/share/verseos
+cp $A/wallpaper-*.png /usr/share/backgrounds/verseos/
+cp $A/verseos-mark.png $A/verseos-logo-transparent.png $A/login-background.png /usr/share/verseos/
+for s in 256 128 64 48 32 22 16; do mkdir -p /usr/share/icons/hicolor/${s}x${s}/apps; cp $A/verseos-icon-$s.png /usr/share/icons/hicolor/${s}x${s}/apps/verseos.png; done
+cp -r $B/branding/gtk/VerseOS /usr/share/themes/
+cp -r $B/branding/icons/VerseOS /usr/share/icons/
+for n in start-here distributor-logo verseos; do
+  for s in 48 32 22; do mkdir -p /usr/share/icons/VerseOS/${s}x${s}/places; cp $A/verseos-icon-$s.png /usr/share/icons/VerseOS/${s}x${s}/places/$n.png; done
+  mkdir -p /usr/share/icons/VerseOS/scalable/places; cp $A/verseos-icon-256.png /usr/share/icons/VerseOS/scalable/places/$n.png
+done
+gtk-update-icon-cache -f /usr/share/icons/VerseOS || true
+gtk-update-icon-cache -f /usr/share/icons/hicolor || true
+# identity
+cat > /etc/os-release <<OS
+NAME="VerseOS"
+VERSION="1.0 (Aurora)"
+ID=verseos
+ID_LIKE="ubuntu debian"
+PRETTY_NAME="VerseOS 1.0"
+VERSION_ID="1.0"
+HOME_URL="https://versecorporation.github.io"
+VERSION_CODENAME=noble
+UBUNTU_CODENAME=noble
+OS
+cp /etc/os-release /usr/lib/os-release
+printf 'DISTRIB_ID=VerseOS\nDISTRIB_RELEASE=1.0\nDISTRIB_CODENAME=noble\nDISTRIB_DESCRIPTION="VerseOS 1.0"\n' > /etc/lsb-release
+echo "VerseOS 1.0 \\n \\l" > /etc/issue; echo "VerseOS 1.0" > /etc/issue.net
+echo verseos > /etc/hostname
+# plymouth
+mkdir -p /usr/share/plymouth/themes/verseos
+cp $B/branding/plymouth/* /usr/share/plymouth/themes/verseos/
+cp $A/boot-background.png $A/plymouth-logo.png $A/progress-box.png $A/progress-bar.png /usr/share/plymouth/themes/verseos/
+update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/verseos/verseos.plymouth 300
+update-alternatives --set default.plymouth /usr/share/plymouth/themes/verseos/verseos.plymouth
+# login screen
+mkdir -p /etc/lightdm
+cat > /etc/lightdm/slick-greeter.conf <<L
+[Greeter]
+background=/usr/share/verseos/login-background.png
+draw-user-backgrounds=false
+logo=/usr/share/verseos/verseos-mark.png
+theme-name=VerseOS
+icon-theme-name=VerseOS
+L
+# new-user defaults (live user and installed users)
+mkdir -p /etc/skel/.config
+cp -r $B/overlay/skel/xfce4 /etc/skel/.config/
+cp $B/overlay/etc/xdg/mimeapps.list /etc/xdg/mimeapps.list
+# Wine first-run: silence mono/gecko prompts, create prefix on first launch
+echo 'WINEDLLOVERRIDES=mscoree,mshtml=' > /etc/environment.d-wine 2>/dev/null || true
+update-initramfs -u -k all
+apt-get clean
+rm -rf /var/lib/apt/lists/* /tmp/w11 /tmp/verseos

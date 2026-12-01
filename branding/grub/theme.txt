@@ -1,0 +1,26 @@
+desktop-image: "background.png"
+title-text: ""
+desktop-color: "#031430"
+terminal-font: "Unifont Regular 16"
++ boot_menu {
+  left = 25%
+  width = 50%
+  top = 42%
+  height = 40%
+  item_font = "Unifont Regular 16"
+  item_color = "#9fb4d6"
+  selected_item_color = "#ffffff"
+  item_height = 34
+  item_padding = 8
+  item_spacing = 6
+}
++ progress_bar {
+  id = "__timeout__"
+  left = 25%
+  width = 50%
+  top = 86%
+  height = 8
+  show_text = false
+  bar_style = "*"
+  highlight_style = "*"
+}

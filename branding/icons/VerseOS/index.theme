@@ -1,0 +1,24 @@
+[Icon Theme]
+Name=VerseOS
+Comment=VerseOS icons (Mint-Y blue base, VerseOS branding on top)
+Inherits=Win11-blue,Win11,Mint-Y-Blue,Mint-Y,hicolor
+Directories=scalable/places,48x48/places,32x32/places,22x22/places
+
+[scalable/places]
+Size=64
+MinSize=16
+MaxSize=512
+Type=Scalable
+Context=Places
+[48x48/places]
+Size=48
+Type=Fixed
+Context=Places
+[32x32/places]
+Size=32
+Type=Fixed
+Context=Places
+[22x22/places]
+Size=22
+Type=Fixed
+Context=Places

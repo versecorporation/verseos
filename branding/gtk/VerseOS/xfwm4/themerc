@@ -1,0 +1,9 @@
+active_text_color=#ffffff
+inactive_text_color=#7f95bd
+title_shadow_active=false
+title_shadow_inactive=false
+full_width_title=true
+button_layout=|HMC
+button_offset=8
+button_spacing=4
+title_vertical_offset_active=0

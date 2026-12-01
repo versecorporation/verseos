@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=VerseOS
+Description=VerseOS boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/verseos
+ScriptFile=/usr/share/plymouth/themes/verseos/verseos.script

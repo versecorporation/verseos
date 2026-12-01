@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=VerseOS
+Comment=VerseOS dark navy theme
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=VerseOS
+MetacityTheme=VerseOS
+IconTheme=VerseOS

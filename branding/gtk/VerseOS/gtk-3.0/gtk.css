@@ -1,0 +1,20 @@
+@import url("/usr/share/themes/Mint-Y-Dark-Blue/gtk-3.0/gtk.css");
+@define-color theme_selected_bg_color #1e7bff;
+@define-color theme_selected_fg_color #ffffff;
+@define-color theme_bg_color #07142c;
+@define-color theme_base_color #0a1a38;
+@define-color theme_fg_color #e6efff;
+@define-color theme_text_color #e6efff;
+@define-color borders #16315e;
+window, .background { background-color: #07142c; color: #e6efff; }
+headerbar, .titlebar { background-image: none; background-color: #0a1a38; border-color: #16315e; }
+button { background-image: none; background-color: #0f2447; border-color: #1b3a6e; border-radius: 8px; color: #e6efff; }
+button:hover { background-color: #163463; }
+button.suggested-action, button:checked { background-color: #1e7bff; color: #fff; }
+entry, textview text, treeview.view { background-color: #0a1a38; color: #e6efff; border-radius: 6px; }
+*:selected, row:selected { background-color: #1e7bff; color: #fff; }
+scrollbar slider { background-color: #1e7bff; border-radius: 8px; }
+tooltip { background-color: #0f2447; border-radius: 8px; }
+.xfce4-panel, .xfce4-panel.background { background-color: rgba(7,20,44,0.82); color: #e6efff; }
+.xfce4-panel button { background-color: transparent; border-color: transparent; }
+.xfce4-panel button:hover { background-color: rgba(30,123,255,0.28); }

@@ -1,0 +1,15 @@
+button-icon=verseos
+button-single-row=false
+show-button-title=false
+show-button-icon=true
+launcher-show-name=true
+launcher-show-description=false
+category-icon-size=1
+item-icon-size=3
+position-search-alternate=true
+position-commands-alternate=true
+profile-shape=1
+menu-width=560
+menu-height=600
+menu-opacity=94
+background-opacity=0
