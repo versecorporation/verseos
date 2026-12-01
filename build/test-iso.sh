@@ -23,7 +23,7 @@ boot(){ # $1=name, rest: extra qemu args
   else
     shot $n-01b-uefi; sleep 1; key e; sleep 1; for i in 1 2 3; do key down; done; key end; for c in spc v e r s e o s dot s e l f t e s t; do key $c; done; shot $n-01c-edit; key ctrl-x
   fi
-  for t in 40 60 80 100 120 140 160 180 200 220 240 260 280 300; do sleep 20; shot $n-02-t$t; done
+  for t in 40 60 80 100 120 140 160 180 200 220 240 260 280 300 320 340 360 380 400 420 440 460 480; do sleep 20; shot $n-02-t$t; done
   kill $QP 2>/dev/null; sleep 2
 }
 boot bios

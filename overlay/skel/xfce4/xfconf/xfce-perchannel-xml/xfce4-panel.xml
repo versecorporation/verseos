@@ -44,7 +44,7 @@
   <property name="plugins" type="empty">
     <property name="plugin-1" type="string" value="whiskermenu"/>
     <property name="plugin-2" type="string" value="launcher"><property name="items" type="array"><value type="string" value="thunar.desktop"/></property></property>
-    <property name="plugin-3" type="string" value="launcher"><property name="items" type="array"><value type="string" value="exo-terminal-emulator.desktop"/></property></property>
+    <property name="plugin-3" type="string" value="launcher"><property name="items" type="array"><value type="string" value="xfce4-terminal.desktop"/></property></property>
     <property name="plugin-4" type="string" value="launcher"><property name="items" type="array"><value type="string" value="firefox.desktop"/></property></property>
     <property name="plugin-5" type="string" value="launcher"><property name="items" type="array"><value type="string" value="verse-monitor.desktop"/></property></property>
     <property name="plugin-6" type="string" value="launcher"><property name="items" type="array"><value type="string" value="xfce-settings-manager.desktop"/></property></property>

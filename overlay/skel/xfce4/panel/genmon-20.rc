@@ -1,0 +1,5 @@
+Command=/usr/share/verseos/topbar-title.sh
+UseLabel=0
+Text=VerseOS
+UpdatePeriod=800
+Font=Noto Sans Bold 9

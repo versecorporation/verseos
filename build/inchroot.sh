@@ -93,6 +93,7 @@ update-desktop-database /usr/share/applications || true
 apt-get install -y --no-install-recommends picom xdotool xfce4-genmon-plugin xfce4-pulseaudio-plugin xfce4-power-manager-plugins gettext imagemagick || true
 cp $B/overlay/usr/local/bin/verse-monitor $B/overlay/usr/local/bin/verse-welcome /usr/local/bin/; chmod +x /usr/local/bin/verse-monitor /usr/local/bin/verse-welcome
 cp $B/overlay/usr/share/applications/*.desktop /usr/share/applications/
+cp $B/branding/assets/verseos-mark.png /usr/share/verseos/verseos-mark.png
 cp $B/overlay/usr/share/verseos/topbar-title.sh $B/overlay/usr/share/verseos/picom.conf /usr/share/verseos/; chmod +x /usr/share/verseos/topbar-title.sh
 cp $B/overlay/etc/xdg/autostart/verseos-picom.desktop $B/overlay/etc/xdg/autostart/verse-welcome.desktop /etc/xdg/autostart/
 rm -f /etc/xdg/autostart/mintwelcome.desktop

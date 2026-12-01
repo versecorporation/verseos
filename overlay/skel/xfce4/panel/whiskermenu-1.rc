@@ -1,8 +1,8 @@
-favorites=thunar.desktop,exo-terminal-emulator.desktop,firefox.desktop,verse-monitor.desktop,xfce-settings-manager.desktop,wine.desktop,verseos-this-pc.desktop,ubiquity.desktop
-button-icon=/usr/share/verseos/verseos-logo.png
+favorites=thunar.desktop,xfce4-terminal.desktop,firefox.desktop,verse-monitor.desktop,xfce-settings-manager.desktop,wine.desktop,verseos-this-pc.desktop,ubiquity.desktop
+button-icon=/usr/share/verseos/verseos-mark.png
 button-single-row=false
 show-button-title=false
-show-button-icon=true
+show-button-icon=/usr/share/verseos/verseos-mark.png
 launcher-show-name=true
 launcher-show-description=false
 view-mode=1
