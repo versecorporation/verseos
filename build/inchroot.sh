@@ -83,6 +83,10 @@ sed -i 's#application/x-ms-dos-executable;##; s#application/x-msdownload;##' /us
 # installer and desktop launcher names
 grep -rl "Linux Mint" /usr/share/applications 2>/dev/null | xargs -r sed -i 's/Install Linux Mint/Install VerseOS/g; s/Linux Mint/VerseOS/g' || true
 sed -i 's/Linux Mint/VerseOS/g' /usr/share/ubiquity/*.py 2>/dev/null || true
+for f in $(grep -rIl -i -E "ubiquity|oem-config|install" /usr/share/applications /etc/skel /usr/share/ubiquity/*.desktop 2>/dev/null | grep '\.desktop$'); do
+  if grep -q -i -E "^Exec=.*(ubiquity|ubiquity-launcher)" $f; then sed -i '/^Name\[/d; s/^Name=.*/Name=Install VerseOS/' $f; echo "renamed $f" >> /usr/share/verseos/rename.txt; fi
+done
+grep -rn "^Name" /usr/share/applications/ubiquity*.desktop >> /usr/share/verseos/rename.txt 2>/dev/null || true
 update-desktop-database /usr/share/applications || true
 cp $B/overlay/usr/share/verseos/selftest.sh /usr/share/verseos/selftest.sh; chmod +x /usr/share/verseos/selftest.sh
 cp $B/overlay/etc/xdg/autostart/verseos-selftest.desktop /etc/xdg/autostart/
