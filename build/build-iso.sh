@@ -6,11 +6,12 @@ W=$HOME/verseos-work; mkdir -p $W; cd $W
 MIRROR=https://mirrors.kernel.org/linuxmint/stable/22.3
 ISO=linuxmint-22.3-xfce-64bit.iso
 SHA=45a835b5dddaf40e84d776549e0b19b3fbd49673b6cc6434ebddbfcd217df776
-sudo apt-get update; sudo apt-get install -y squashfs-tools xorriso rsync aria2
+sudo apt-get update; sudo apt-get install -y squashfs-tools xorriso rsync aria2 imagemagick
 aria2c -x8 -s8 -o $ISO $MIRROR/$ISO
 echo "$SHA  $ISO" | sha256sum -c -
 mkdir mnt iso; sudo mount -o loop,ro $ISO mnt
 rsync -a --exclude=/casper/filesystem.squashfs mnt/ iso/
+chmod -R u+w iso
 sudo unsquashfs -d sq mnt/casper/filesystem.squashfs
 sudo umount mnt; rm $ISO
 # chroot
@@ -34,7 +35,7 @@ sudo rm -rf sq
 cd iso
 find . -maxdepth 3 -type f \( -name '*.cfg' -o -name '*.txt' \) -not -path './casper/*' -exec sed -i 's/Linux Mint [0-9.]* /VerseOS 1.0 /g; s/Linux Mint/VerseOS/g' {} + || true
 find . -maxdepth 4 -type f \( -iname 'background*.png' -o -iname 'splash*.png' -o -iname 'grub*.png' \) -print | while read f; do
-  echo "replacing $f"; cp $REPO/branding/assets/grub-background.png "$f"; done
+  echo "replacing $f"; dim=$(identify -format "%wx%h" "$f" 2>/dev/null || echo 1920x1080); convert $REPO/branding/assets/grub-background.png -resize "${dim}!" "$f" || cp $REPO/branding/assets/grub-background.png "$f"; done
 find . -type f -not -name md5sum.txt -not -path './isolinux/*' -not -path './boot/grub/*' -print0 | xargs -0 md5sum > md5sum.txt || true
 cd ..
 # rebuild ISO reusing original boot records
