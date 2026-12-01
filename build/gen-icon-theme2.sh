@@ -43,13 +43,45 @@ for d in /usr/share/applications/*.desktop; do
   find /usr/share/icons -path '*/icons/hicolor' -prune -o \( -name "$n.png" -o -name "$n.svg" \) -print 2>/dev/null | xargs -r rm -f
   for sz in 16 24 32 48 64 128 256; do convert /tmp/g-l.png -resize ${sz}x${sz} /usr/share/icons/hicolor/${sz}x${sz}/apps/$n.png; done
 done
-# cursor theme (flat white arrow, dark outline); other shapes fall back to the arrow
+# cursor theme: every type, flat white with dark outline and blue accent
 C=/usr/share/icons/VerseOS-Cursors/cursors; mkdir -p $C; cd /tmp
-mkcur(){ convert -size 32x32 xc:none -stroke '#0b1220' -strokewidth 2 -fill white -draw "$2" cur-$1.png; echo "32 $3 $4 cur-$1.png" > cur-$1.cfg; xcursorgen cur-$1.cfg $C/$1; }
-mkcur left_ptr 'polygon 4,3 4,26 10,20 14,29 18,27 14,19 22,19' 4 3
-mkcur text 'rectangle 14,4 17,27' 15 16
-mkcur hand2 'polygon 4,3 4,26 10,20 14,29 18,27 14,19 22,19' 4 3
-mkcur watch 'circle 16,16 16,27' 16 16
-cd $C; for n in default arrow top_left_arrow right_ptr X_cursor xterm ibeam pointer hand1 left_ptr_watch wait progress crosshair cross move fleur sb_h_double_arrow sb_v_double_arrow size_all help question_arrow dnd-copy dnd-move dnd-none not-allowed grab grabbing; do
-  case $n in xterm|ibeam) ln -sf text $n;; pointer|hand1) ln -sf hand2 $n;; wait|progress|left_ptr_watch) ln -sf watch $n;; *) ln -sf left_ptr $n;; esac; done
+O='-stroke #0b1220 -strokewidth 2'
+mk(){ n=$1; hx=$2; hy=$3; shift 3; convert -size 32x32 xc:none $O -fill white "$@" cur-$n.png; echo "32 $hx $hy cur-$n.png" > cur-$n.cfg; xcursorgen cur-$n.cfg $C/$n; }
+ARROW='polygon 4,3 4,26 10,20 14,29 18,27 14,19 22,19'
+mk left_ptr 4 3 -draw "$ARROW"
+mk text 16 16 -draw 'rectangle 13,4 18,27' -draw 'rectangle 9,3 22,7' -draw 'rectangle 9,24 22,28'
+mk hand2 11 4 -draw 'roundrectangle 8,3 15,18 3,3' -draw 'roundrectangle 8,14 25,28 5,5' -fill '#0a7cff' -draw 'circle 16,21 16,23'
+mk watch 16 16 -fill none -strokewidth 8 -draw 'circle 16,16 16,26' -stroke white -strokewidth 4 -draw 'circle 16,16 16,26' -stroke '#0b1220' -strokewidth 2 -fill '#0a7cff' -draw 'circle 16,6 16,9'
+mk left_ptr_watch 4 3 -draw "$ARROW" -fill none -strokewidth 6 -draw 'circle 24,24 24,29' -stroke white -strokewidth 3 -draw 'circle 24,24 24,29' -stroke '#0b1220' -strokewidth 2 -fill '#0a7cff' -draw 'circle 24,19 24,21'
+mk crosshair 16 16 -draw 'rectangle 14,3 18,29' -draw 'rectangle 3,14 29,18' -fill '#0a7cff' -draw 'circle 16,16 16,18'
+mk fleur 16 16 -draw 'rectangle 14,6 18,26' -draw 'rectangle 6,14 26,18' -fill '#0a7cff' -draw 'polygon 16,2 11,8 21,8' -draw 'polygon 16,30 11,24 21,24' -draw 'polygon 2,16 8,11 8,21' -draw 'polygon 30,16 24,11 24,21'
+mk sb_h_double_arrow 16 16 -draw 'rectangle 6,14 26,18' -fill '#0a7cff' -draw 'polygon 2,16 9,10 9,22' -draw 'polygon 30,16 23,10 23,22'
+mk sb_v_double_arrow 16 16 -draw 'rectangle 14,6 18,26' -fill '#0a7cff' -draw 'polygon 16,2 10,9 22,9' -draw 'polygon 16,30 10,23 22,23'
+mk size_fdiag 16 16 -strokewidth 6 -draw 'line 8,8 24,24' -stroke white -strokewidth 3 -draw 'line 8,8 24,24' -stroke '#0b1220' -strokewidth 2 -fill '#0a7cff' -draw 'polygon 4,4 12,5 5,12' -draw 'polygon 28,28 20,27 27,20'
+mk size_bdiag 16 16 -strokewidth 6 -draw 'line 24,8 8,24' -stroke white -strokewidth 3 -draw 'line 24,8 8,24' -stroke '#0b1220' -strokewidth 2 -fill '#0a7cff' -draw 'polygon 28,4 20,5 27,12' -draw 'polygon 4,28 12,27 5,20'
+mk help 4 3 -draw "$ARROW" -fill '#0a7cff' -draw 'circle 25,10 25,16' -fill white -draw 'circle 25,10 25,12'
+mk not-allowed 16 16 -fill none -strokewidth 9 -draw 'circle 16,16 16,27' -stroke white -strokewidth 5 -draw 'circle 16,16 16,27' -stroke '#0a7cff' -strokewidth 4 -draw 'line 9,9 23,23'
+mk copy 4 3 -draw "$ARROW" -fill '#0a7cff' -draw 'roundrectangle 20,20 30,30 2,2'
+mk alias 4 3 -draw "$ARROW" -fill '#0a7cff' -draw 'polygon 20,25 30,20 30,30'
+mk grabbing 16 16 -draw 'roundrectangle 6,12 26,27 6,6' -fill '#0a7cff' -draw 'circle 16,20 16,22'
+mk dnd-none 4 3 -draw "$ARROW" -fill none -strokewidth 6 -draw 'circle 24,24 24,29' -stroke white -strokewidth 3 -draw 'circle 24,24 24,29'
+cd $C
+al(){ t=$1; shift; for n in "$@"; do ln -sf $t $n; done; }
+al left_ptr default arrow top_left_arrow right_ptr X_cursor center_ptr draft_large draft_small
+al text xterm ibeam vertical-text
+al hand2 pointer hand1 hand link pointing_hand openhand grab
+al watch wait
+al left_ptr_watch progress half-busy
+al crosshair cross tcross cross_reverse plus target
+al fleur move all-scroll size_all grabbing_placeholder
+al sb_h_double_arrow h_double_arrow ew-resize col-resize left_side right_side e-resize w-resize split_h size_hor
+al sb_v_double_arrow v_double_arrow ns-resize row-resize top_side bottom_side n-resize s-resize split_v size_ver
+al size_fdiag nwse-resize top_left_corner bottom_right_corner nw-resize se-resize
+al size_bdiag nesw-resize top_right_corner bottom_left_corner ne-resize sw-resize
+al help question_arrow whats_this context-menu
+al not-allowed crossed_circle no-drop forbidden circle
+al copy dnd-copy
+al alias dnd-link
+al grabbing closedhand fist dnd-move
+al dnd-none dnd-ask
 printf '[Icon Theme]\nName=VerseOS-Cursors\n' > /usr/share/icons/VerseOS-Cursors/index.theme
