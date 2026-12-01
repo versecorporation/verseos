@@ -65,6 +65,20 @@ L
 mkdir -p /etc/skel/.config
 cp -r $B/overlay/skel/xfce4 /etc/skel/.config/
 cp $B/overlay/etc/xdg/mimeapps.list /etc/xdg/mimeapps.list
+cp $B/overlay/etc/xdg/mimeapps.list /etc/xdg/xfce-mimeapps.list
+cp $B/overlay/etc/xdg/mimeapps.list /etc/skel/.config/mimeapps.list
+# Mint ships system-wide Xfce defaults that beat skel: override them too
+mkdir -p /etc/xdg/xfce4/xfconf/xfce-perchannel-xml /etc/xdg/xfce4/panel
+cp $B/overlay/skel/xfce4/xfconf/xfce4-perchannel-xml/*.xml /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/
+cp $B/overlay/skel/xfce4/xfconf/xfce4-perchannel-xml/xfce4-panel.xml /etc/xdg/xfce4/panel/default.xml 2>/dev/null || true
+cp -r $B/overlay/skel/xfce4/panel/* /etc/xdg/xfce4/panel/ 2>/dev/null || true
+# file-roller must not claim Windows executables
+sed -i 's#application/x-ms-dos-executable;##; s#application/x-msdownload;##' /usr/share/applications/org.gnome.FileRoller.desktop || true
+# installer and desktop launcher names
+grep -rl "Linux Mint" /usr/share/applications 2>/dev/null | xargs -r sed -i 's/Install Linux Mint/Install VerseOS/g; s/Linux Mint/VerseOS/g' || true
+sed -i 's/Linux Mint/VerseOS/g' /usr/share/ubiquity/*.py 2>/dev/null || true
+update-desktop-database /usr/share/applications || true
+ls -R /etc/xdg/xfce4 > /usr/share/verseos/xdg-listing.txt
 # Wine first-run: silence mono/gecko prompts, create prefix on first launch
 echo 'WINEDLLOVERRIDES=mscoree,mshtml=' > /etc/environment.d-wine 2>/dev/null || true
 update-initramfs -u -k all
