@@ -33,17 +33,17 @@ gtk-update-icon-cache -f /usr/share/icons/hicolor || true
 # identity
 cat > /etc/os-release <<OS
 NAME="VerseOS"
-VERSION="1.0 (Aurora)"
+VERSION="Mark 1"
 ID=verseos
 ID_LIKE="ubuntu debian"
-PRETTY_NAME="VerseOS 1.0"
-VERSION_ID="1.0"
+PRETTY_NAME="VerseOS Mark 1"
+VERSION_ID="1"
 HOME_URL="https://versecorporation.github.io"
 VERSION_CODENAME=noble
 UBUNTU_CODENAME=noble
 OS
-printf 'DISTRIB_ID=VerseOS\nDISTRIB_RELEASE=1.0\nDISTRIB_CODENAME=noble\nDISTRIB_DESCRIPTION="VerseOS 1.0"\n' > /etc/lsb-release
-echo "VerseOS 1.0 \\n \\l" > /etc/issue; echo "VerseOS 1.0" > /etc/issue.net
+printf 'DISTRIB_ID=VerseOS\nDISTRIB_RELEASE=1\nDISTRIB_CODENAME=noble\nDISTRIB_DESCRIPTION="VerseOS Mark 1 by Verse Corporation"\n' > /etc/lsb-release
+echo "VerseOS Mark 1 \\n \\l" > /etc/issue; echo "VerseOS Mark 1" > /etc/issue.net
 echo verseos > /etc/hostname
 # plymouth
 mkdir -p /usr/share/plymouth/themes/verseos
