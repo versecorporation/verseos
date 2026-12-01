@@ -89,6 +89,42 @@ done
 grep -rn "^Name" /usr/share/applications/ubiquity*.desktop >> /usr/share/verseos/rename.txt 2>/dev/null || true
 update-desktop-database /usr/share/applications || true
 
+# ---- Global Mint de-branding sweep (text + logos) ----
+SWEEP="/usr/share/applications /usr/share/desktop-directories /usr/share/xfce4 /usr/share/polkit-1 /usr/share/metainfo /usr/share/gnome /etc/lightdm /usr/share/slick-greeter /usr/share/mint-artwork /etc/issue /etc/issue.net /etc/motd /usr/share/plymouth /usr/share/backgrounds /usr/share/ubiquity /usr/share/ubiquity-slideshow /usr/share/mintwelcome /usr/lib/linuxmint/mintWelcome"
+grep -rIl -E "Linux Mint|LINUX MINT" $SWEEP 2>/dev/null | grep -v -E '\.(py|mo|so)$' | xargs -r sed -i 's/Linux Mint/VerseOS/g; s/LINUX MINT/VERSEOS/g' || true
+# remove Mint-branded apps from menus/desktop (welcome screen, mint artwork browsers keep working but hidden)
+for d in mintwelcome mintwelcome-autostart; do for f in /usr/share/applications/$d.desktop /etc/xdg/autostart/$d.desktop; do [ -f $f ] && { sed -i 's/^Name=.*/Name=Welcome to VerseOS/; /^Name\[/d; /^Comment\[/d; s/^Icon=.*/Icon=verseos-icon/' $f; }; done; done
+# every icon file or pixmap that carries a Mint/Linux logo name gets the VerseOS logo at the same size
+for img in $(find /usr/share/icons /usr/share/pixmaps /usr/share/mint-artwork /usr/share/slick-greeter /usr/share/plymouth /usr/share/mintwelcome /usr/lib/linuxmint -type f \( -iname '*mint*' -o -iname 'distributor-logo*' -o -iname 'start-here*' -o -iname 'tux*' -o -iname 'debian-logo*' -o -iname 'ubuntu-logo*' -o -iname 'logo*' \) \( -iname '*.png' -o -iname '*.jpg' \) 2>/dev/null); do
+  sz=$(identify -format '%wx%h' "$img" 2>/dev/null) || continue
+  case "$sz" in 0x0|"") continue;; esac
+  case "$img" in */backgrounds/*|*wallpaper*) continue;; esac
+  convert $B/branding/assets/verseos-logo-transparent.png -background none -resize "$sz" -gravity center -extent "$sz" "$img" 2>/dev/null || true
+done
+for svg in $(find /usr/share/icons /usr/share/pixmaps /usr/share/mint-artwork /usr/share/slick-greeter -type f \( -iname '*mint*' -o -iname 'distributor-logo*' -o -iname 'start-here*' \) -iname '*.svg' 2>/dev/null); do
+  python3 - "$svg" "$B/branding/assets/verseos-mark.png" <<'PY' || true
+import sys,base64
+svg,png=sys.argv[1],sys.argv[2]
+b=base64.b64encode(open(png,'rb').read()).decode()
+open(svg,'w').write('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256"><image width="256" height="256" xlink:href="data:image/png;base64,'+b+'"/></svg>')
+PY
+done
+# login screen: logo + background
+mkdir -p /etc/lightdm
+cat > /etc/lightdm/slick-greeter.conf <<'GEOF'
+[Greeter]
+background=/usr/share/backgrounds/verseos/login-background.png
+logo=/usr/share/verseos/verseos-logo.png
+draw-user-backgrounds=false
+show-hostname=false
+GEOF
+mkdir -p /usr/share/backgrounds/verseos /usr/share/verseos
+cp $B/branding/assets/login-background.png /usr/share/backgrounds/verseos/login-background.png
+cp $B/branding/assets/verseos-logo-transparent.png /usr/share/verseos/verseos-logo.png
+for t in hicolor; do for sz in 16 22 32 48 64 128 256; do mkdir -p /usr/share/icons/$t/${sz}x${sz}/apps; cp $B/branding/assets/verseos-icon-$sz.png /usr/share/icons/$t/${sz}x${sz}/apps/verseos-icon.png 2>/dev/null; done; done
+gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
+{ echo "== remaining Mint refs in text"; grep -rIl -i "linux mint" /usr/share /etc 2>/dev/null | grep -v -E '/(locale|doc|man|zoneinfo)/|\.(py|mo|so|pyc)$' | head -60; } >> /usr/share/verseos/ubiquity-listing.txt 2>&1
+
 mkdir -p /etc/skel/.config/gtk-3.0; cp $B/overlay/skel/gtk-3.0/gtk.css /etc/skel/.config/gtk-3.0/gtk.css
 # This PC desktop launcher
 mkdir -p /etc/skel/Desktop; cp $B/overlay/skel/Desktop/this-pc.desktop /etc/skel/Desktop/; chmod +x /etc/skel/Desktop/this-pc.desktop
