@@ -33,7 +33,7 @@ sudo mksquashfs sq iso/casper/filesystem.squashfs -comp xz -b 1M -noappend
 sudo rm -rf sq
 # boot menus: rename + images
 cd iso
-find . -maxdepth 3 -type f \( -name '*.cfg' -o -name '*.txt' \) -not -path './casper/*' -exec sed -i 's/Linux Mint [0-9.]* /VerseOS Mark I /g; s/Linux Mint/VerseOS/g' {} + || true
+find . -maxdepth 3 -type f \( -name '*.cfg' -o -name '*.txt' \) -not -path './casper/*' -exec sed -i 's/Linux Mint [0-9.]* /VerseOS MKI /g; s/Linux Mint/VerseOS/g' {} + || true
 find . -maxdepth 4 -type f \( -iname 'background*.png' -o -iname 'splash*.png' -o -iname 'grub*.png' \) -print | while read f; do
   echo "replacing $f"; dim=$(identify -format "%wx%h" "$f" 2>/dev/null || echo 1920x1080); convert $REPO/branding/assets/grub-background.png -resize "${dim}!" "$f" || cp $REPO/branding/assets/grub-background.png "$f"; done
 # quiet graphical boot: hide kernel/boot text behind the splash
