@@ -41,6 +41,14 @@ done; done
 bash $B/branding/gen-icon-theme.sh $B/branding/sys-icons || true
 bash $B/branding/gen-icon-theme2.sh $B/branding/sys-icons || true
 for t in /usr/share/icons/Win11*; do gtk-update-icon-cache -f $t 2>/dev/null || true; done
+# thunar icon + live user name
+for sz in 16 24 32 48 64 128 256; do convert $B/branding/sys-icons/files.png -resize ${sz}x${sz} /usr/share/icons/hicolor/${sz}x${sz}/apps/verse-files.png; done
+cp $B/branding/sys-icons/files.svg /usr/share/icons/hicolor/scalable/apps/verse-files.svg
+sed -i 's/^Icon=.*/Icon=verse-files/' /usr/share/applications/thunar.desktop /usr/share/applications/thunar-settings.desktop 2>/dev/null || true
+grep -rl "Icon=org.xfce.thunar\|Icon=system-file-manager" /usr/share/applications /etc/xdg 2>/dev/null | xargs -r sed -i 's/^Icon=\(org.xfce.thunar\|system-file-manager\)$/Icon=verse-files/'
+[ -f /etc/casper.conf ] && sed -i 's/^export USERNAME=.*/export USERNAME="verse"/; s/^export USERFULLNAME=.*/export USERFULLNAME="VerseOS live user"/; s/^export HOST=.*/export HOST="verseos"/' /etc/casper.conf
+grep -n "USERNAME\|USERFULLNAME\|HOST" /etc/casper.conf 2>/dev/null || true
+grep -rl "autologin-user=mint" /etc/lightdm 2>/dev/null | xargs -r sed -i 's/autologin-user=mint/autologin-user=verse/'
 gtk-update-icon-cache -f /usr/share/icons/hicolor || true
 # identity
 cat > /etc/os-release <<OS
