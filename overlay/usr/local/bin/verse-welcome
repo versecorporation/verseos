@@ -13,7 +13,7 @@ class W(Gtk.Window):
             pb=GdkPixbuf.Pixbuf.new_from_file_at_scale("/usr/share/verseos/verseos-logo.png",160,160,True); b.pack_start(Gtk.Image.new_from_pixbuf(pb),0,0,6)
         except Exception: pass
         t=Gtk.Label(label="Welcome to VerseOS"); t.get_style_context().add_class("t"); b.pack_start(t,0,0,0)
-        l=Gtk.Label(label="VerseOS MKI by Verse Corporation. Try it live or install it."); l.get_style_context().add_class("s"); b.pack_start(l,0,0,0)
+        l=Gtk.Label(label="VerseOS MKI by Verse Corporation. Version 0.0.1 Insider Program. Try it live or install it."); l.get_style_context().add_class("s"); b.pack_start(l,0,0,0)
         r=Gtk.Box(spacing=12,halign=Gtk.Align.CENTER); b.pack_start(r,0,0,16)
         i=Gtk.Button(label="Install VerseOS"); i.connect("clicked",lambda *_:subprocess.Popen(["ubiquity","gtk_ui"])); r.pack_start(i,0,0,0)
         c=Gtk.Button(label="Try VerseOS"); c.connect("clicked",lambda *_:s.destroy()); r.pack_start(c,0,0,0)

@@ -45,17 +45,17 @@ gtk-update-icon-cache -f /usr/share/icons/hicolor || true
 # identity
 cat > /etc/os-release <<OS
 NAME="VerseOS"
-VERSION="MKI"
+VERSION="MKI 0.0.1 Insider Program"
 ID=verseos
 ID_LIKE="ubuntu debian"
-PRETTY_NAME="VerseOS MKI"
-VERSION_ID="1"
+PRETTY_NAME="VerseOS MKI 0.0.1 Insider Program"
+VERSION_ID="0.0.1"
 HOME_URL="https://versecorporation.github.io"
 VERSION_CODENAME=noble
 UBUNTU_CODENAME=noble
 OS
-printf 'DISTRIB_ID=VerseOS\nDISTRIB_RELEASE=1\nDISTRIB_CODENAME=noble\nDISTRIB_DESCRIPTION="VerseOS MKI by Verse Corporation"\n' > /etc/lsb-release
-echo "VerseOS MKI \\n \\l" > /etc/issue; echo "VerseOS MKI" > /etc/issue.net
+printf 'DISTRIB_ID=VerseOS\nDISTRIB_RELEASE=0.0.1\nDISTRIB_CODENAME=noble\nDISTRIB_DESCRIPTION="VerseOS MKI 0.0.1 Insider Program by Verse Corporation"\n' > /etc/lsb-release
+echo "VerseOS MKI 0.0.1 Insider Program \\n \\l" > /etc/issue; echo "VerseOS MKI 0.0.1 Insider Program" > /etc/issue.net
 echo verseos > /etc/hostname
 # plymouth
 mkdir -p /usr/share/plymouth/themes/verseos
