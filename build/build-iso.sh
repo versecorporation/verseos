@@ -19,7 +19,7 @@ sudo cp $REPO/build/inchroot.sh sq/tmp/inchroot.sh
 sudo mount --bind /dev sq/dev; sudo mount -t proc proc sq/proc; sudo mount -t sysfs sys sq/sys; sudo mount -t devpts devpts sq/dev/pts
 sudo cp /etc/resolv.conf sq/etc/resolv.conf
 sudo chroot sq bash /tmp/inchroot.sh
-sudo umount sq/dev/pts sq/dev sq/proc sq/sys
+sleep 3; for m in sq/dev/pts sq/dev sq/proc sq/sys; do sudo umount -l $m || true; done; sleep 2
 # new initrd with Plymouth theme (live boot uses casper/initrd.lz)
 KV=$(ls sq/boot/vmlinuz-* | sort -V | tail -1 | sed 's|.*/vmlinuz-||')
 ls -la iso/casper
