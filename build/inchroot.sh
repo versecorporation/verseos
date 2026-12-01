@@ -38,8 +38,8 @@ for k in "${!M[@]}"; do for nm in ${M[$k]}; do
   find /usr/share/icons -path '*/icons/hicolor' -prune -o \( -name "$nm.png" -o -name "$nm.svg" \) -print 2>/dev/null | xargs -r rm -f
   for sz in 16 24 32 48 64 128 256; do mkdir -p /usr/share/icons/hicolor/${sz}x${sz}/apps; convert $B/branding/sys-icons/$k.png -resize ${sz}x${sz} /usr/share/icons/hicolor/${sz}x${sz}/apps/$nm.png; done
 done; done
-bash $B/build/gen-icon-theme.sh $B/branding/sys-icons || true
-bash $B/build/gen-icon-theme2.sh $B/branding/sys-icons || true
+bash $B/branding/gen-icon-theme.sh $B/branding/sys-icons || true
+bash $B/branding/gen-icon-theme2.sh $B/branding/sys-icons || true
 for t in /usr/share/icons/Win11*; do gtk-update-icon-cache -f $t 2>/dev/null || true; done
 gtk-update-icon-cache -f /usr/share/icons/hicolor || true
 # identity

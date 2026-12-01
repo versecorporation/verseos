@@ -12,7 +12,7 @@ key(){ echo "sendkey $1" | socat - UNIX-CONNECT:$MON >/dev/null 2>&1; }
 boot(){ # $1=name, rest: extra qemu args
   n=$1; shift
   rm -f $MON
-  qemu-system-x86_64 $KVM -m 4096 -smp 2 -cdrom verseos.iso -boot d -vga std -device qemu-xhci -device usb-tablet -display none -monitor unix:$MON,server,nowait -serial file:$W/serial-$n.log -no-reboot "$@" >$W/qemu-$n.log 2>&1 &
+  qemu-system-x86_64 $KVM -m 4096 -smp 2 -cdrom verseos.iso -boot d -vga std -device qemu-xhci -device usb-tablet -display none -monitor unix:$MON,server,nowait -serial file:$W/serial-$n.log -smbios type=11,value=verseos.selftest -no-reboot "$@" >$W/qemu-$n.log 2>&1 &
   QP=$!
   sleep 15; shot $n-01-bootmenu
   if [ "$n" = bios ]; then
