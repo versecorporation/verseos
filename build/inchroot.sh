@@ -78,6 +78,8 @@ sed -i 's#application/x-ms-dos-executable;##; s#application/x-msdownload;##' /us
 grep -rl "Linux Mint" /usr/share/applications 2>/dev/null | xargs -r sed -i 's/Install Linux Mint/Install VerseOS/g; s/Linux Mint/VerseOS/g' || true
 sed -i 's/Linux Mint/VerseOS/g' /usr/share/ubiquity/*.py 2>/dev/null || true
 update-desktop-database /usr/share/applications || true
+cp $B/overlay/usr/share/verseos/selftest.sh /usr/share/verseos/selftest.sh; chmod +x /usr/share/verseos/selftest.sh
+cp $B/overlay/etc/xdg/autostart/verseos-selftest.desktop /etc/xdg/autostart/
 ls -R /etc/xdg/xfce4 > /usr/share/verseos/xdg-listing.txt
 # Wine first-run: silence mono/gecko prompts, create prefix on first launch
 echo 'WINEDLLOVERRIDES=mscoree,mshtml=' > /etc/environment.d-wine 2>/dev/null || true

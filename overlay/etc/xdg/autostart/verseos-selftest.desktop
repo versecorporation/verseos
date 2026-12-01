@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=VerseOS selftest
+Exec=/usr/share/verseos/selftest.sh
+NoDisplay=true
