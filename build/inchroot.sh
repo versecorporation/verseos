@@ -69,9 +69,15 @@ cp $B/overlay/etc/xdg/mimeapps.list /etc/xdg/xfce-mimeapps.list
 cp $B/overlay/etc/xdg/mimeapps.list /etc/skel/.config/mimeapps.list
 # Mint ships system-wide Xfce defaults that beat skel: override them too
 mkdir -p /etc/xdg/xfce4/xfconf/xfce-perchannel-xml /etc/xdg/xfce4/panel
-cp $B/overlay/skel/xfce4/xfconf/xfce4-perchannel-xml/*.xml /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/
-cp $B/overlay/skel/xfce4/xfconf/xfce4-perchannel-xml/xfce4-panel.xml /etc/xdg/xfce4/panel/default.xml 2>/dev/null || true
+cp $B/overlay/skel/xfce4/xfconf/xfce-perchannel-xml/*.xml /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/
+cp $B/overlay/skel/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml /etc/xdg/xfce4/panel/default.xml 2>/dev/null || true
 cp -r $B/overlay/skel/xfce4/panel/* /etc/xdg/xfce4/panel/ 2>/dev/null || true
+# Mint copies its own Xfce settings from mint-artwork at first login: override those sources too
+for d in $(find /usr/share/mint-artwork /usr/share -type d -name xfce-perchannel-xml 2>/dev/null | sort -u); do
+  case "$d" in /usr/share/mint-artwork/*|/usr/share/mintsystem/*|/usr/share/mint*) cp $B/overlay/skel/xfce4/xfconf/xfce-perchannel-xml/*.xml "$d"/; echo "overrode $d";; esac
+done
+find /usr/share/mint-artwork -maxdepth 4 > /usr/share/verseos/mint-artwork-listing.txt 2>/dev/null || true
+grep -rIl "Install Linux Mint" /usr /etc 2>/dev/null | xargs -r sed -i 's/Install Linux Mint/Install VerseOS/g' || true
 # file-roller must not claim Windows executables
 sed -i 's#application/x-ms-dos-executable;##; s#application/x-msdownload;##' /usr/share/applications/org.gnome.FileRoller.desktop || true
 # installer and desktop launcher names

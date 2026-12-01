@@ -21,7 +21,7 @@ boot(){ # $1=name, rest: extra qemu args
     sleep 1; shot $n-01b-cmdline
     key ret
   else
-    shot $n-01b-uefi; sleep 1; key e; sleep 1; for i in 1 2 3 4; do key down; done; key end; for c in spc v e r s e o s dot s e l f t e s t; do key $c; done; shot $n-01c-edit; key ctrl-x
+    shot $n-01b-uefi; sleep 1; key e; sleep 1; for i in 1 2 3; do key down; done; key end; for c in spc v e r s e o s dot s e l f t e s t; do key $c; done; shot $n-01c-edit; key ctrl-x
   fi
   for t in 40 60 80 100 120 140 160 180 200 220 240 260 280 300; do sleep 20; shot $n-02-t$t; done
   kill $QP 2>/dev/null; sleep 2
@@ -33,6 +33,6 @@ mkdir -p mnt sq; sudo mount -o loop,ro verseos.iso mnt
 { echo "== iso tree"; ls mnt mnt/boot/grub 2>&1; echo "== grub.cfg head"; sed -n 1,40p mnt/boot/grub/grub.cfg; echo "== isolinux cfg"; ls mnt/isolinux; grep -ri "mint" mnt/boot/grub/*.cfg mnt/isolinux/*.cfg | head -20; } > $W/shots/iso-info.txt 2>&1
 sudo unsquashfs -d sq mnt/casper/filesystem.squashfs >/dev/null 2>&1
 sudo mkdir -p sq/tmp/.X11-unix; sudo mount --bind /dev sq/dev; sudo mount -t proc proc sq/proc
-{ echo "== find panel xml"; sudo find sq -name "xfce4-panel.xml" 2>/dev/null; sudo find sq -path "*home*" -maxdepth 3 2>/dev/null | head; echo "== install mint refs"; sudo grep -rl "Install Linux Mint" sq/etc sq/usr/share/applications sq/usr/share/ubiquity sq/usr/lib 2>/dev/null | head; sudo grep -rl "xfce4-panel" sq/etc sq/usr/lib/linuxmint sq/usr/bin 2>/dev/null | head; echo "== os-release"; cat sq/etc/os-release; echo "== wine"; sudo chroot sq wine --version; sudo chroot sq bash -c 'xdg-mime query default application/x-ms-dos-executable; ls /usr/share/icons | head -30; ls /etc/skel/.config/xfce4/xfconf/xfce4-perchannel-xml'; echo "== wine run"; cat sq/usr/share/verseos/xdg-listing.txt | head -30; (xvfb-run -a bash -c 'sudo mount --bind /tmp/.X11-unix sq/tmp/.X11-unix 2>/dev/null; sudo chroot sq env DISPLAY=$DISPLAY HOME=/root WINEDLLOVERRIDES="mscoree,mshtml=" timeout 140 wine cmd /c "echo wine-works"' 2>&1 | tail -8); } > $W/shots/fs-checks.txt 2>&1
+{ echo "== find panel xml"; sudo find sq -name "xfce4-panel.xml" 2>/dev/null; sudo find sq -path "*home*" -maxdepth 3 2>/dev/null | head; echo "== install mint refs"; sudo grep -rl "Install Linux Mint" sq/etc sq/usr/share/applications sq/usr/share/ubiquity sq/usr/lib 2>/dev/null | head; sudo grep -rl "xfce4-panel" sq/etc sq/usr/lib/linuxmint sq/usr/bin 2>/dev/null | head; echo "== os-release"; cat sq/etc/os-release; echo "== wine"; sudo chroot sq wine --version; sudo chroot sq bash -c 'xdg-mime query default application/x-ms-dos-executable; ls /usr/share/icons | head -30; ls /etc/skel/.config/xfce4/xfconf/xfce4-perchannel-xml'; echo "== wine run"; cat sq/usr/share/verseos/xdg-listing.txt | head -30; echo "== mint-artwork"; cat sq/usr/share/verseos/mint-artwork-listing.txt | head -40; (xvfb-run -a bash -c 'sudo mount --bind /tmp/.X11-unix sq/tmp/.X11-unix 2>/dev/null; sudo chroot sq env DISPLAY=$DISPLAY HOME=/root WINEDLLOVERRIDES="mscoree,mshtml=" timeout 140 wine cmd /c "echo wine-works"' 2>&1 | tail -8); } > $W/shots/fs-checks.txt 2>&1
 cp $W/qemu-*.log $W/serial-*.log $W/shots/ 2>/dev/null
 mkdir -p $GITHUB_WORKSPACE/out-shots; cp -r $W/shots/* $GITHUB_WORKSPACE/out-shots/
