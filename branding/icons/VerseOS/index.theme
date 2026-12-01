@@ -1,7 +1,7 @@
 [Icon Theme]
 Name=VerseOS
 Comment=VerseOS icons (Mint-Y blue base, VerseOS branding on top)
-Inherits=Win11-blue,Win11,Mint-Y-Blue,Mint-Y,hicolor
+Inherits=Win11,Mint-Y-Blue,Mint-Y,hicolor
 Directories=scalable/places,48x48/places,32x32/places,22x22/places
 
 [scalable/places]
