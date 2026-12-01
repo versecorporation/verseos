@@ -33,17 +33,17 @@ gtk-update-icon-cache -f /usr/share/icons/hicolor || true
 # identity
 cat > /etc/os-release <<OS
 NAME="VerseOS"
-VERSION="Mark 1"
+VERSION="Mark I"
 ID=verseos
 ID_LIKE="ubuntu debian"
-PRETTY_NAME="VerseOS Mark 1"
+PRETTY_NAME="VerseOS Mark I"
 VERSION_ID="1"
 HOME_URL="https://versecorporation.github.io"
 VERSION_CODENAME=noble
 UBUNTU_CODENAME=noble
 OS
-printf 'DISTRIB_ID=VerseOS\nDISTRIB_RELEASE=1\nDISTRIB_CODENAME=noble\nDISTRIB_DESCRIPTION="VerseOS Mark 1 by Verse Corporation"\n' > /etc/lsb-release
-echo "VerseOS Mark 1 \\n \\l" > /etc/issue; echo "VerseOS Mark 1" > /etc/issue.net
+printf 'DISTRIB_ID=VerseOS\nDISTRIB_RELEASE=1\nDISTRIB_CODENAME=noble\nDISTRIB_DESCRIPTION="VerseOS Mark I by Verse Corporation"\n' > /etc/lsb-release
+echo "VerseOS Mark I \\n \\l" > /etc/issue; echo "VerseOS Mark I" > /etc/issue.net
 echo verseos > /etc/hostname
 # plymouth
 mkdir -p /usr/share/plymouth/themes/verseos
@@ -173,3 +173,10 @@ rm -rf /var/lib/apt/lists/* /tmp/w11 /tmp/verseos
 sed -i 's/^GRUB_TIMEOUT_STYLE=.*/GRUB_TIMEOUT_STYLE=hidden/; s/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash loglevel=0 vt.global_cursor_default=0"/' /etc/default/grub 2>/dev/null || true
 grep -q GRUB_GFXPAYLOAD_LINUX /etc/default/grub 2>/dev/null || echo 'GRUB_GFXPAYLOAD_LINUX=keep' >> /etc/default/grub
 grep -q GRUB_TIMEOUT_STYLE /etc/default/grub 2>/dev/null || echo 'GRUB_TIMEOUT_STYLE=hidden' >> /etc/default/grub
+
+# Verse app icons (browser, photos, video, sound) into the hicolor theme
+for n in browser photos video sound; do
+  for sz in 16 24 32 48 64 128 256; do mkdir -p /usr/share/icons/hicolor/${sz}x${sz}/apps; convert $B/branding/apps-icons/$n.png -resize ${sz}x${sz} /usr/share/icons/hicolor/${sz}x${sz}/apps/verse-$n.png; done
+  mkdir -p /usr/share/icons/hicolor/scalable/apps; cp $B/branding/apps-icons/$n.svg /usr/share/icons/hicolor/scalable/apps/verse-$n.svg
+done
+gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
