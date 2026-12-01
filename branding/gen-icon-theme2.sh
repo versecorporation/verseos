@@ -22,7 +22,8 @@ put(){ # tile-id name...
   t=$1; shift
   for nm in "$@"; do
     find /usr/share/icons -path '*/icons/hicolor' -prune -o \( -name "$nm.png" -o -name "$nm.svg" -o -name "$nm-symbolic.svg" -o -name "$nm-symbolic.png" \) -print 2>/dev/null | xargs -r rm -f
-    for sz in 16 24 32 48 64 128 256; do mkdir -p /usr/share/icons/hicolor/${sz}x${sz}/apps; convert /tmp/g-$t.png -resize ${sz}x${sz} /usr/share/icons/hicolor/${sz}x${sz}/apps/$nm.png; done
+    sed 's#<rect x="8" y="8" width="240" height="240" rx="56" fill="\#111c33"/>##; s#viewBox="0 0 256 256"#viewBox="36 36 184 184"#' /tmp/g-$t.svg > /tmp/n-$t.svg; convert -background none -density 288 /tmp/n-$t.svg -resize 256x256 /tmp/n-$t.png
+    for sz in 16 24 32 48 64 128 256; do mkdir -p /usr/share/icons/hicolor/${sz}x${sz}/apps; convert $([ $sz -le 32 ] && echo /tmp/n-$t.png || echo /tmp/g-$t.png) -resize ${sz}x${sz} /usr/share/icons/hicolor/${sz}x${sz}/apps/$nm.png; done
     mkdir -p /usr/share/icons/hicolor/scalable/apps; cp /tmp/g-$t.svg /usr/share/icons/hicolor/scalable/apps/$nm.svg
   done
 }

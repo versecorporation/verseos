@@ -11,3 +11,11 @@
 .thunar .sidebar row:selected, .thunar .sidebar row:hover { background: rgba(10,124,255,0.22); border-radius: 10px; }
 button, entry, row { transition: background 140ms ease; }
 button:hover { box-shadow: none; }
+
+/* Files (Thunar): Windows 11 Explorer proportions */
+.thunar toolbar { padding: 6px 10px; }
+.thunar toolbar button { padding: 4px 10px; border-radius: 8px; min-height: 28px; }
+.thunar .sidebar row, .thunar .sidebar treeview.view { padding: 3px 6px; }
+.thunar treeview.view { padding: 2px 4px; }
+.thunar entry { border-radius: 8px; min-height: 28px; }
+.thunar statusbar { padding: 2px 10px; font-size: 90%; }
