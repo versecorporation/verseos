@@ -14,6 +14,8 @@ apt-get install -y --no-install-recommends wine wine64 libwine fonts-wine winbin
 apt-get install -y wine32:i386 || true
 apt-get install -y plymouth plymouth-themes git || true
 # icon theme: Win11 (Fluent-inspired, GPL-3) as base for VerseOS icons
+apt-get install -y imagemagick librsvg2-bin xcursorgen fonts-dejavu-core || true
+convert -version | head -1
 git clone --depth 1 https://github.com/yeyushengfan258/Win11-icon-theme /tmp/w11
 (cd /tmp/w11 && ./install.sh -a -t default)
 # branding
