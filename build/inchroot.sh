@@ -29,6 +29,14 @@ for n in start-here distributor-logo verseos; do
   mkdir -p /usr/share/icons/VerseOS/scalable/places; cp $A/verseos-icon-256.png /usr/share/icons/VerseOS/scalable/places/$n.png
 done
 gtk-update-icon-cache -f /usr/share/icons/VerseOS || true
+# flat system icons override standard names (Win11 theme entries removed so hicolor wins)
+declare -A M=( [files]="system-file-manager org.xfce.thunar thunar org.xfce.filemanager" [settings]="org.xfce.settings.manager xfce4-settings-manager preferences-system preferences-desktop" [terminal]="org.xfce.terminal xfce4-terminal utilities-terminal" [monitor]="utilities-system-monitor org.xfce.taskmanager" [wine]="wine wine-winecfg application-x-ms-dos-executable" [install]="ubiquity system-software-install" [thispc]="computer" )
+for k in "${!M[@]}"; do for nm in ${M[$k]}; do
+  find /usr/share/icons -path '*/icons/hicolor' -prune -o \( -name "$nm.png" -o -name "$nm.svg" \) -print 2>/dev/null | xargs -r rm -f
+  for sz in 16 24 32 48 64 128 256; do mkdir -p /usr/share/icons/hicolor/${sz}x${sz}/apps; convert $B/branding/sys-icons/$k.png -resize ${sz}x${sz} /usr/share/icons/hicolor/${sz}x${sz}/apps/$nm.png; done
+done; done
+bash $B/build/gen-icon-theme.sh $B/branding/sys-icons || true
+for t in /usr/share/icons/Win11*; do gtk-update-icon-cache -f $t 2>/dev/null || true; done
 gtk-update-icon-cache -f /usr/share/icons/hicolor || true
 # identity
 cat > /etc/os-release <<OS
