@@ -168,3 +168,8 @@ echo 'WINEDLLOVERRIDES=mscoree,mshtml=' > /etc/environment.d-wine 2>/dev/null ||
 update-initramfs -u -k all
 apt-get clean
 rm -rf /var/lib/apt/lists/* /tmp/w11 /tmp/verseos
+
+# installed-system GRUB: hidden menu, quiet graphical boot
+sed -i 's/^GRUB_TIMEOUT_STYLE=.*/GRUB_TIMEOUT_STYLE=hidden/; s/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash loglevel=0 vt.global_cursor_default=0"/' /etc/default/grub 2>/dev/null || true
+grep -q GRUB_GFXPAYLOAD_LINUX /etc/default/grub 2>/dev/null || echo 'GRUB_GFXPAYLOAD_LINUX=keep' >> /etc/default/grub
+grep -q GRUB_TIMEOUT_STYLE /etc/default/grub 2>/dev/null || echo 'GRUB_TIMEOUT_STYLE=hidden' >> /etc/default/grub

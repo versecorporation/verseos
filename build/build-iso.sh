@@ -36,6 +36,13 @@ cd iso
 find . -maxdepth 3 -type f \( -name '*.cfg' -o -name '*.txt' \) -not -path './casper/*' -exec sed -i 's/Linux Mint [0-9.]* /VerseOS 1.0 /g; s/Linux Mint/VerseOS/g' {} + || true
 find . -maxdepth 4 -type f \( -iname 'background*.png' -o -iname 'splash*.png' -o -iname 'grub*.png' \) -print | while read f; do
   echo "replacing $f"; dim=$(identify -format "%wx%h" "$f" 2>/dev/null || echo 1920x1080); convert $REPO/branding/assets/grub-background.png -resize "${dim}!" "$f" || cp $REPO/branding/assets/grub-background.png "$f"; done
+# quiet graphical boot: hide kernel/boot text behind the splash
+for f in boot/grub/grub.cfg boot/grub/loopback.cfg isolinux/isolinux.cfg isolinux/txt.cfg isolinux/grub.cfg; do
+  [ -f "$f" ] || continue
+  chmod u+w "$f"
+  sed -i -E '/(vmlinuz|linux )/ { /quiet/! s#(vmlinuz[^ ]*)#\1 quiet#; /splash/! s#quiet#quiet splash#; s#quiet splash#quiet splash loglevel=0 vt.global_cursor_default=0 plymouth.ignore-serial-consoles#; s# splash splash# splash#g; }' "$f"
+done
+echo "== cmdlines"; grep -rhE 'vmlinuz' boot/grub/grub.cfg isolinux/*.cfg 2>/dev/null | head -8 || true
 find . -type f -not -name md5sum.txt -not -path './isolinux/*' -not -path './boot/grub/*' -print0 | xargs -0 md5sum > md5sum.txt || true
 cd ..
 # rebuild ISO reusing original boot records
