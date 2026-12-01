@@ -88,6 +88,27 @@ for f in $(grep -rIl -i -E "ubiquity|oem-config|install" /usr/share/applications
 done
 grep -rn "^Name" /usr/share/applications/ubiquity*.desktop >> /usr/share/verseos/rename.txt 2>/dev/null || true
 update-desktop-database /usr/share/applications || true
+
+# ---- Installer (ubiquity) full branding ----
+apt-get install -y --no-install-recommends imagemagick gettext || true
+UBI_DIRS="/usr/share/ubiquity /usr/share/ubiquity-slideshow /usr/lib/ubiquity /usr/share/applications /usr/share/glib-2.0/schemas /etc/ubiquity"
+{ echo "== mint refs before"; grep -rIl -i "mint" $UBI_DIRS 2>/dev/null | head -80; echo "== mint-named images"; find $UBI_DIRS /usr/share/pixmaps /usr/share/icons/hicolor -iname '*mint*' 2>/dev/null | head -60; echo "== ubiquity images"; find /usr/share/ubiquity /usr/share/ubiquity-slideshow* -iname '*.png' -o -iname '*.svg' -o -iname '*.jpg' 2>/dev/null | head -80; } > /usr/share/verseos/ubiquity-listing.txt 2>&1
+# text replacements (strings, slideshow html, po-derived text, desktop files)
+grep -rIl -i "linux mint" $UBI_DIRS /usr/share/locale 2>/dev/null | grep -v '\.mo$' | xargs -r sed -i 's/Linux Mint/VerseOS/g; s/linux mint/VerseOS/g; s/LINUX MINT/VERSEOS/g' || true
+grep -rIl "Mint" /usr/share/ubiquity /usr/share/ubiquity-slideshow* /etc/ubiquity 2>/dev/null | xargs -r sed -i 's/\bMint\b/VerseOS/g' || true
+# translated installer strings live in .mo files: patch the English-ish ones by rewriting with msgunfmt if available
+for mo in $(find /usr/share/locale -path '*LC_MESSAGES/ubiquity.mo' 2>/dev/null); do
+  if command -v msgunfmt >/dev/null && command -v msgfmt >/dev/null; then msgunfmt "$mo" | sed 's/Linux Mint/VerseOS/g; s/Mint/VerseOS/g' | msgfmt -o "$mo" - 2>/dev/null || true; fi
+done
+# logo images: overwrite any mint/logo/distro images used by the installer with the VerseOS logo (same size)
+for img in $(find /usr/share/ubiquity /usr/share/ubiquity-slideshow* /usr/share/pixmaps -type f \( -iname '*mint*' -o -iname '*logo*' -o -iname 'distro*' -o -iname 'ubuntu*' -o -iname 'welcome*' \) \( -iname '*.png' -o -iname '*.jpg' \) 2>/dev/null); do
+  sz=$(identify -format '%wx%h' "$img" 2>/dev/null) || continue
+  case "$img" in *.png) convert $B/branding/assets/verseos-logo-transparent.png -background none -resize "$sz" -gravity center -extent "$sz" "$img" 2>/dev/null && echo "logo $img $sz" >> /usr/share/verseos/rename.txt;; esac
+done
+for svg in $(find /usr/share/ubiquity /usr/share/ubiquity-slideshow* /usr/share/pixmaps -type f -iname '*mint*.svg' 2>/dev/null); do cp $B/branding/assets/verseos-icon-256.png "${svg%.svg}.png" 2>/dev/null; done
+# ubiquity headline / window title / slideshow background colour tweaks
+sed -i 's/#87a556/#0a84ff/Ig; s/#8fa876/#0a84ff/Ig' $(grep -rIl -i -E '#87a556|#8fa876' /usr/share/ubiquity* 2>/dev/null) 2>/dev/null || true
+{ echo "== mint refs after"; grep -rIl -i "mint" $UBI_DIRS 2>/dev/null | head -40; } >> /usr/share/verseos/ubiquity-listing.txt 2>&1
 cp $B/overlay/usr/share/verseos/selftest.sh /usr/share/verseos/selftest.sh; chmod +x /usr/share/verseos/selftest.sh
 cp $B/overlay/etc/xdg/autostart/verseos-selftest.desktop /etc/xdg/autostart/
 ls -R /etc/xdg/xfce4 > /usr/share/verseos/xdg-listing.txt
