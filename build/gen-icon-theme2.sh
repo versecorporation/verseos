@@ -43,10 +43,22 @@ for d in /usr/share/applications/*.desktop; do
   find /usr/share/icons -path '*/icons/hicolor' -prune -o \( -name "$n.png" -o -name "$n.svg" \) -print 2>/dev/null | xargs -r rm -f
   for sz in 16 24 32 48 64 128 256; do convert /tmp/g-l.png -resize ${sz}x${sz} /usr/share/icons/hicolor/${sz}x${sz}/apps/$n.png; done
 done
+cat > /tmp/xcur.py <<'PY'
+import sys,struct,subprocess
+png,hx,hy,out=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
+raw=subprocess.check_output(['convert',png,'-depth','8','RGBA:-'])
+px=b''
+for i in range(0,len(raw),4):
+    r,g,b,a=raw[i:i+4]; px+=struct.pack('<I',(a<<24)|((r*a//255)<<16)|((g*a//255)<<8)|(b*a//255))
+w=h=32
+chunk=struct.pack('<IIIIIIIII',36,0xfffd0002,w,1,w,h,hx,hy,0)+px
+hdr=struct.pack('<4sIII',b'Xcur',16,0x10000,1)+struct.pack('<III',0xfffd0002,w,28)
+open(out,'wb').write(hdr+chunk)
+PY
 # cursor theme: every type, flat white with dark outline and blue accent
 C=/usr/share/icons/VerseOS-Cursors/cursors; mkdir -p $C; cd /tmp
 O='-stroke #0b1220 -strokewidth 2'
-mk(){ n=$1; hx=$2; hy=$3; shift 3; convert -size 32x32 xc:none $O -fill white "$@" cur-$n.png; echo "32 $hx $hy cur-$n.png" > cur-$n.cfg; xcursorgen cur-$n.cfg $C/$n; }
+mk(){ n=$1; hx=$2; hy=$3; shift 3; convert -size 32x32 xc:none $O -fill white "$@" cur-$n.png; echo "32 $hx $hy cur-$n.png" > cur-$n.cfg; python3 /tmp/xcur.py cur-$n.png $hx $hy $C/$n; }
 ARROW='polygon 4,3 4,26 10,20 14,29 18,27 14,19 22,19'
 mk left_ptr 4 3 -draw "$ARROW"
 mk text 16 16 -draw 'rectangle 13,4 18,27' -draw 'rectangle 9,3 22,7' -draw 'rectangle 9,24 22,28'

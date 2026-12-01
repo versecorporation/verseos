@@ -14,7 +14,8 @@ apt-get install -y --no-install-recommends wine wine64 libwine fonts-wine winbin
 apt-get install -y wine32:i386 || true
 apt-get install -y plymouth plymouth-themes git || true
 # icon theme: Win11 (Fluent-inspired, GPL-3) as base for VerseOS icons
-apt-get install -y imagemagick librsvg2-bin xcursorgen fonts-dejavu-core || true
+apt-get install -y imagemagick || true
+apt-get install -y librsvg2-bin fonts-dejavu-core || true
 convert -version | head -1
 git clone --depth 1 https://github.com/yeyushengfan258/Win11-icon-theme /tmp/w11
 (cd /tmp/w11 && ./install.sh -a -t default)
@@ -38,7 +39,6 @@ for k in "${!M[@]}"; do for nm in ${M[$k]}; do
   for sz in 16 24 32 48 64 128 256; do mkdir -p /usr/share/icons/hicolor/${sz}x${sz}/apps; convert $B/branding/sys-icons/$k.png -resize ${sz}x${sz} /usr/share/icons/hicolor/${sz}x${sz}/apps/$nm.png; done
 done; done
 bash $B/build/gen-icon-theme.sh $B/branding/sys-icons || true
-apt-get install -y xcursorgen fonts-dejavu-core || true
 bash $B/build/gen-icon-theme2.sh $B/branding/sys-icons || true
 for t in /usr/share/icons/Win11*; do gtk-update-icon-cache -f $t 2>/dev/null || true; done
 gtk-update-icon-cache -f /usr/share/icons/hicolor || true
