@@ -167,7 +167,6 @@ ls -R /etc/xdg/xfce4 > /usr/share/verseos/xdg-listing.txt
 echo 'WINEDLLOVERRIDES=mscoree,mshtml=' > /etc/environment.d-wine 2>/dev/null || true
 update-initramfs -u -k all
 apt-get clean
-rm -rf /var/lib/apt/lists/* /tmp/w11 /tmp/verseos
 
 # installed-system GRUB: hidden menu, quiet graphical boot
 sed -i 's/^GRUB_TIMEOUT_STYLE=.*/GRUB_TIMEOUT_STYLE=hidden/; s/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash loglevel=0 vt.global_cursor_default=0"/' /etc/default/grub 2>/dev/null || true
@@ -180,3 +179,4 @@ for n in browser photos video sound; do
   mkdir -p /usr/share/icons/hicolor/scalable/apps; cp $B/branding/apps-icons/$n.svg /usr/share/icons/hicolor/scalable/apps/verse-$n.svg
 done
 gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
+rm -rf /var/lib/apt/lists/* /tmp/w11 /tmp/verseos
