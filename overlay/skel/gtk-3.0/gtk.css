@@ -1,39 +1,13 @@
-/* VerseOS "Stark Tech" taskbar */
-.xfce4-panel.background, #XfcePanelWindow {
-  background-image: linear-gradient(180deg, rgba(10,28,58,0.80), rgba(2,8,20,0.94));
-  background-color: transparent;
-  border-top: 1px solid rgba(0,214,255,0.85);
-  border-left: 1px solid rgba(0,214,255,0.35);
-  border-right: 1px solid rgba(0,214,255,0.35);
-  border-radius: 16px 16px 0 0;
-  box-shadow: 0 -2px 22px rgba(0,200,255,0.35);
-  color: #d8f6ff;
-}
-.xfce4-panel button, .xfce4-panel button.flat {
-  border-radius: 10px; border: 1px solid transparent; background: transparent; margin: 3px 2px;
-  transition: all 150ms ease;
-}
-.xfce4-panel button:hover {
-  background-image: linear-gradient(180deg, rgba(0,214,255,0.22), rgba(0,120,255,0.12));
-  border: 1px solid rgba(0,214,255,0.7);
-  box-shadow: 0 0 12px rgba(0,214,255,0.55);
-}
-.xfce4-panel button:checked, .xfce4-panel button:active {
-  background-image: linear-gradient(180deg, rgba(0,214,255,0.30), rgba(0,90,255,0.18));
-  border-bottom: 2px solid #00d6ff;
-  box-shadow: 0 0 14px rgba(0,214,255,0.6);
-}
-.xfce4-panel label { color: #d8f6ff; text-shadow: 0 0 6px rgba(0,214,255,0.6); font-weight: 600; }
-
-/* Dock: floating look (transparent gap below), rounded all around */
-#XfcePanelWindow { border-radius: 24px; border-bottom: 14px solid transparent; background-clip: padding-box; }
-/* Whisker start menu */
-#whiskermenu-window, window.whiskermenu-window { background-color: rgba(8,16,34,0.94); border: 1px solid rgba(0,214,255,0.45); border-radius: 18px; }
-.whiskermenu-window entry { background: rgba(255,255,255,0.07); border: 1px solid rgba(0,214,255,0.35); border-radius: 10px; color: #e6faff; padding: 6px 10px; }
-.whiskermenu-window button, .whiskermenu-window treeview { border-radius: 10px; transition: all 160ms ease; }
-.whiskermenu-window button:hover, .whiskermenu-window treeview:hover { background: rgba(0,214,255,0.16); box-shadow: 0 0 10px rgba(0,214,255,0.4); }
-/* Thunar and generic dark glass */
-.thunar toolbar, .thunar .sidebar, .thunar paned { background-color: rgba(8,16,34,0.96); }
-.thunar .sidebar row:selected, .thunar .sidebar row:hover { background: rgba(0,214,255,0.18); border-left: 3px solid #00d6ff; border-radius: 8px; }
-button, entry, row { transition: all 140ms ease; }
-button:hover { box-shadow: 0 0 8px rgba(0,214,255,0.35); }
+/* VerseOS minimal style: flat, no glow, one accent blue */
+.xfce4-panel button, .xfce4-panel button.flat { border-radius: 12px; border: none; background: transparent; box-shadow: none; margin: 3px 2px; transition: background 140ms ease; }
+.xfce4-panel button:hover { background: rgba(255,255,255,0.08); box-shadow: none; }
+.xfce4-panel button:checked, .xfce4-panel button:active { background: rgba(10,124,255,0.28); border-bottom: 2px solid #0a7cff; box-shadow: none; }
+.xfce4-panel label { color: #eef3fb; text-shadow: none; font-weight: 600; }
+#whiskermenu-window, window.whiskermenu-window { background-color: rgba(11,18,32,0.97); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; box-shadow: none; }
+.whiskermenu-window entry { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; color: #eef3fb; padding: 6px 10px; box-shadow: none; }
+.whiskermenu-window button, .whiskermenu-window treeview { border-radius: 12px; transition: background 140ms ease; }
+.whiskermenu-window button:hover, .whiskermenu-window treeview:hover { background: rgba(255,255,255,0.08); box-shadow: none; }
+.thunar toolbar, .thunar .sidebar, .thunar paned { background-color: rgba(11,18,32,0.98); }
+.thunar .sidebar row:selected, .thunar .sidebar row:hover { background: rgba(10,124,255,0.22); border-radius: 10px; }
+button, entry, row { transition: background 140ms ease; }
+button:hover { box-shadow: none; }

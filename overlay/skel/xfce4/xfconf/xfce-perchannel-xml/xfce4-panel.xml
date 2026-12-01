@@ -10,11 +10,15 @@
       <property name="position-locked" type="bool" value="true"/>
       <property name="length" type="uint" value="34"/>
       <property name="length-adjust" type="bool" value="true"/>
-      <property name="size" type="uint" value="78"/>
+      <property name="size" type="uint" value="64"/>
       <property name="icon-size" type="uint" value="36"/>
       <property name="mode" type="uint" value="0"/>
       <property name="nrows" type="uint" value="1"/>
-      <property name="background-style" type="uint" value="0"/>
+      <property name="background-style" type="uint" value="1"/>
+      <property name="background-rgba" type="array">
+        <value type="double" value="0.043"/><value type="double" value="0.071"/>
+        <value type="double" value="0.125"/><value type="double" value="0.94"/>
+      </property>
       <property name="plugin-ids" type="array">
         <value type="int" value="1"/><value type="int" value="2"/><value type="int" value="3"/>
         <value type="int" value="4"/><value type="int" value="5"/><value type="int" value="6"/>
@@ -26,14 +30,14 @@
       <property name="position-locked" type="bool" value="true"/>
       <property name="length" type="uint" value="100"/>
       <property name="length-adjust" type="bool" value="false"/>
-      <property name="size" type="uint" value="28"/>
+      <property name="size" type="uint" value="26"/>
       <property name="icon-size" type="uint" value="16"/>
       <property name="mode" type="uint" value="0"/>
       <property name="nrows" type="uint" value="1"/>
       <property name="background-style" type="uint" value="1"/>
       <property name="background-rgba" type="array">
-        <value type="double" value="0.01"/><value type="double" value="0.04"/>
-        <value type="double" value="0.10"/><value type="double" value="0.72"/>
+        <value type="double" value="0.043"/><value type="double" value="0.071"/>
+        <value type="double" value="0.125"/><value type="double" value="0.94"/>
       </property>
       <property name="plugin-ids" type="array">
         <value type="int" value="20"/><value type="int" value="21"/><value type="int" value="22"/>

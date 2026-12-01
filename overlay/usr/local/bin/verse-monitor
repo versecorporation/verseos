@@ -3,12 +3,12 @@ import gi, os, time
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk, GLib, Gdk
 CSS = b"""
-window { background: rgba(8,16,34,0.96); color: #dff6ff; }
-.card { background: rgba(255,255,255,0.05); border: 1px solid rgba(0,214,255,0.25); border-radius: 12px; padding: 10px 14px; }
+window { background: #0b1220; color: #eef3fb; }
+.card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 14px; }
 .cap { font-size: 9pt; color: #7fa8c4; letter-spacing: 1px; }
 .big { font-size: 20pt; font-weight: 700; color: #ffffff; }
 .unit { font-size: 9pt; color: #7fa8c4; }
-.panel { background: rgba(255,255,255,0.04); border: 1px solid rgba(0,214,255,0.2); border-radius: 12px; padding: 8px; }
+.panel { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 8px; }
 """
 def cpu_times():
     f = open("/proc/stat").readline().split()[1:]
@@ -57,7 +57,7 @@ class Win(Gtk.Window):
         row = Gtk.Box(spacing=10, homogeneous=True); box.pack_start(row, 0, 0, 0)
         self.c = [Card("CPU"), Card("MEMORY"), Card("DISK"), Card("NETWORK")]
         for c in self.c: row.pack_start(c, 1, 1, 0)
-        self.gc = Graph((0.0, 0.85, 1.0)); self.gm = Graph((0.16, 0.47, 1.0))
+        self.gc = Graph((0.04, 0.49, 1.0)); self.gm = Graph((0.04, 0.49, 1.0))
         for t, g in (("CPU HISTORY", self.gc), ("MEMORY HISTORY", self.gm)):
             f = Gtk.Box(orientation=Gtk.Orientation.VERTICAL); f.get_style_context().add_class("panel")
             l = Gtk.Label(label=t, xalign=0); l.get_style_context().add_class("cap"); f.pack_start(l, 0, 0, 2); f.pack_start(g, 1, 1, 0)
