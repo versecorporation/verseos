@@ -42,7 +42,6 @@ HOME_URL="https://versecorporation.github.io"
 VERSION_CODENAME=noble
 UBUNTU_CODENAME=noble
 OS
-cp /etc/os-release /usr/lib/os-release
 printf 'DISTRIB_ID=VerseOS\nDISTRIB_RELEASE=1.0\nDISTRIB_CODENAME=noble\nDISTRIB_DESCRIPTION="VerseOS 1.0"\n' > /etc/lsb-release
 echo "VerseOS 1.0 \\n \\l" > /etc/issue; echo "VerseOS 1.0" > /etc/issue.net
 echo verseos > /etc/hostname
