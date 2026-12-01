@@ -13,7 +13,7 @@
       <property name="icon-size" type="uint" value="32"/>
       <property name="mode" type="uint" value="0"/>
       <property name="nrows" type="uint" value="1"/>
-      <property name="background-style" type="uint" value="1"/>
+      <property name="background-style" type="uint" value="0"/>
       <property name="background-rgba" type="array">
         <value type="double" value="0.027"/>
         <value type="double" value="0.078"/>

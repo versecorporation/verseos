@@ -89,6 +89,7 @@ done
 grep -rn "^Name" /usr/share/applications/ubiquity*.desktop >> /usr/share/verseos/rename.txt 2>/dev/null || true
 update-desktop-database /usr/share/applications || true
 
+mkdir -p /etc/skel/.config/gtk-3.0; cp $B/overlay/skel/gtk-3.0/gtk.css /etc/skel/.config/gtk-3.0/gtk.css
 # This PC desktop launcher
 mkdir -p /etc/skel/Desktop; cp $B/overlay/skel/Desktop/this-pc.desktop /etc/skel/Desktop/; chmod +x /etc/skel/Desktop/this-pc.desktop
 # ---- Installer (ubiquity) full branding ----

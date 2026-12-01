@@ -1,0 +1,26 @@
+/* VerseOS "Stark Tech" taskbar */
+.xfce4-panel.background, #XfcePanelWindow {
+  background-image: linear-gradient(180deg, rgba(10,28,58,0.80), rgba(2,8,20,0.94));
+  background-color: transparent;
+  border-top: 1px solid rgba(0,214,255,0.85);
+  border-left: 1px solid rgba(0,214,255,0.35);
+  border-right: 1px solid rgba(0,214,255,0.35);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -2px 22px rgba(0,200,255,0.35);
+  color: #d8f6ff;
+}
+.xfce4-panel button, .xfce4-panel button.flat {
+  border-radius: 10px; border: 1px solid transparent; background: transparent; margin: 3px 2px;
+  transition: all 150ms ease;
+}
+.xfce4-panel button:hover {
+  background-image: linear-gradient(180deg, rgba(0,214,255,0.22), rgba(0,120,255,0.12));
+  border: 1px solid rgba(0,214,255,0.7);
+  box-shadow: 0 0 12px rgba(0,214,255,0.55);
+}
+.xfce4-panel button:checked, .xfce4-panel button:active {
+  background-image: linear-gradient(180deg, rgba(0,214,255,0.30), rgba(0,90,255,0.18));
+  border-bottom: 2px solid #00d6ff;
+  box-shadow: 0 0 14px rgba(0,214,255,0.6);
+}
+.xfce4-panel label { color: #d8f6ff; text-shadow: 0 0 6px rgba(0,214,255,0.6); font-weight: 600; }
