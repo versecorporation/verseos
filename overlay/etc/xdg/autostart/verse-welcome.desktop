@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to VerseOS
+Exec=verse-welcome
+Icon=verseos-icon
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

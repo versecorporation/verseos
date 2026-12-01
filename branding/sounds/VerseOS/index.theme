@@ -1,0 +1,7 @@
+[Sound Theme]
+Name=VerseOS
+Comment=Original VerseOS sound theme
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo

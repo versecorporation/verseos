@@ -89,6 +89,18 @@ done
 grep -rn "^Name" /usr/share/applications/ubiquity*.desktop >> /usr/share/verseos/rename.txt 2>/dev/null || true
 update-desktop-database /usr/share/applications || true
 
+# ---- v5: desktop layout, sounds, compositor, apps ----
+apt-get install -y --no-install-recommends picom xdotool xfce4-genmon-plugin xfce4-pulseaudio-plugin xfce4-power-manager-plugins gettext imagemagick || true
+cp $B/overlay/usr/local/bin/verse-monitor $B/overlay/usr/local/bin/verse-welcome /usr/local/bin/; chmod +x /usr/local/bin/verse-monitor /usr/local/bin/verse-welcome
+cp $B/overlay/usr/share/applications/*.desktop /usr/share/applications/
+cp $B/overlay/usr/share/verseos/topbar-title.sh $B/overlay/usr/share/verseos/picom.conf /usr/share/verseos/; chmod +x /usr/share/verseos/topbar-title.sh
+cp $B/overlay/etc/xdg/autostart/verseos-picom.desktop $B/overlay/etc/xdg/autostart/verse-welcome.desktop /etc/xdg/autostart/
+rm -f /etc/xdg/autostart/mintwelcome.desktop
+mkdir -p /usr/share/sounds; rm -rf /usr/share/sounds/VerseOS; cp -r $B/branding/sounds/VerseOS /usr/share/sounds/VerseOS
+for n in Yaru freedesktop ubuntu LinuxMint; do [ -d /usr/share/sounds/$n ] && cp -r /usr/share/sounds/VerseOS/stereo/. /usr/share/sounds/$n/stereo/ 2>/dev/null; done
+# Plymouth/shutdown + login sound
+ls /usr/share/plymouth/themes > /usr/share/verseos/plymouth-themes.txt 2>&1 || true
+
 # ---- Global Mint de-branding sweep (text + logos) ----
 SWEEP="/usr/share/applications /usr/share/desktop-directories /usr/share/xfce4 /usr/share/polkit-1 /usr/share/metainfo /usr/share/gnome /etc/lightdm /usr/share/slick-greeter /usr/share/mint-artwork /etc/issue /etc/issue.net /etc/motd /usr/share/plymouth /usr/share/backgrounds /usr/share/ubiquity /usr/share/ubiquity-slideshow /usr/share/mintwelcome /usr/lib/linuxmint/mintWelcome"
 grep -rIl -E "Linux Mint|LINUX MINT" $SWEEP 2>/dev/null | grep -v -E '\.(py|mo|so)$' | xargs -r sed -i 's/Linux Mint/VerseOS/g; s/LINUX MINT/VERSEOS/g' || true

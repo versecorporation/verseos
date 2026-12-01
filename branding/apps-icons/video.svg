@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1f4a"/><stop offset="1" stop-color="#00838f"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.04"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#2979ff"/></linearGradient>
+</defs>
+<rect x="12" y="12" width="232" height="232" rx="58" fill="url(#bg)"/>
+<rect x="12" y="12" width="232" height="232" rx="58" fill="none" stroke="#00e5ff" stroke-opacity="0.75" stroke-width="3"/>
+<path d="M12 70 Q12 12 70 12 H186 Q244 12 244 70 V110 Q128 150 12 110 Z" fill="url(#gl)"/>
+<circle cx="128" cy="128" r="68" fill="none" stroke="#e8fbff" stroke-width="10"/><path d="M110 94 L170 128 L110 162 Z" fill="url(#ac)"/><g stroke="#00e5ff" stroke-width="8" stroke-linecap="round"><path d="M128 40V54M128 202V216M40 128H54M202 128H216"/></g>
+</svg>

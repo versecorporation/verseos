@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=VerseOS Compositor
+Exec=picom --config /usr/share/verseos/picom.conf
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

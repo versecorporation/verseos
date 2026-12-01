@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=This PC
+Comment=Open drives and devices
+Exec=thunar computer:///
+Icon=computer
+Terminal=false
+Categories=System;FileManager;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Monitor
+Comment=VerseOS system monitor
+Exec=verse-monitor
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;

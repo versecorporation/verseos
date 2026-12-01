@@ -4,7 +4,12 @@ grep -q verseos.selftest /proc/cmdline || exit 0
 S(){ sudo tee /dev/ttyS0 >/dev/null; }
 sleep 20
 { echo "==panel"; xfconf-query -c xfce4-panel -lv 2>&1 | head -40; echo "==xfconf dirs"; ls -la ~/.config/xfce4 ~/.config/xfce4/xfconf/xfce-perchannel-xml ~/.config/xfce4/panel 2>&1; echo "==mime"; xdg-mime query default application/x-ms-dos-executable; echo "==procs"; ps aux | grep -E 'xfce4-panel|xfconf' | head -5; echo "==desktop files"; ls ~/Desktop /usr/share/applications | grep -i -E "ubiquity|install"; grep -ril "Linux Mint" ~/Desktop /usr/share/applications 2>/dev/null | head; } 2>&1 | S
-sleep 10
+sleep 22
+pkill -f verse-welcome
+thunar ~ >/dev/null 2>&1 &
+sleep 12
+verse-monitor >/dev/null 2>&1 &
+sleep 14
 xfce4-popup-whiskermenu >/dev/null 2>&1
 sleep 45
 xfce4-popup-whiskermenu >/dev/null 2>&1

@@ -24,3 +24,16 @@
   box-shadow: 0 0 14px rgba(0,214,255,0.6);
 }
 .xfce4-panel label { color: #d8f6ff; text-shadow: 0 0 6px rgba(0,214,255,0.6); font-weight: 600; }
+
+/* Dock: floating look (transparent gap below), rounded all around */
+#XfcePanelWindow { border-radius: 24px; border-bottom: 14px solid transparent; background-clip: padding-box; }
+/* Whisker start menu */
+#whiskermenu-window, window.whiskermenu-window { background-color: rgba(8,16,34,0.94); border: 1px solid rgba(0,214,255,0.45); border-radius: 18px; }
+.whiskermenu-window entry { background: rgba(255,255,255,0.07); border: 1px solid rgba(0,214,255,0.35); border-radius: 10px; color: #e6faff; padding: 6px 10px; }
+.whiskermenu-window button, .whiskermenu-window treeview { border-radius: 10px; transition: all 160ms ease; }
+.whiskermenu-window button:hover, .whiskermenu-window treeview:hover { background: rgba(0,214,255,0.16); box-shadow: 0 0 10px rgba(0,214,255,0.4); }
+/* Thunar and generic dark glass */
+.thunar toolbar, .thunar .sidebar, .thunar paned { background-color: rgba(8,16,34,0.96); }
+.thunar .sidebar row:selected, .thunar .sidebar row:hover { background: rgba(0,214,255,0.18); border-left: 3px solid #00d6ff; border-radius: 8px; }
+button, entry, row { transition: all 140ms ease; }
+button:hover { box-shadow: 0 0 8px rgba(0,214,255,0.35); }

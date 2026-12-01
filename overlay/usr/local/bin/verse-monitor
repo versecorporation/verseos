@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+import gi, os, time
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, GLib, Gdk
+CSS = b"""
+window { background: rgba(8,16,34,0.96); color: #dff6ff; }
+.card { background: rgba(255,255,255,0.05); border: 1px solid rgba(0,214,255,0.25); border-radius: 12px; padding: 10px 14px; }
+.cap { font-size: 9pt; color: #7fa8c4; letter-spacing: 1px; }
+.big { font-size: 20pt; font-weight: 700; color: #ffffff; }
+.unit { font-size: 9pt; color: #7fa8c4; }
+.panel { background: rgba(255,255,255,0.04); border: 1px solid rgba(0,214,255,0.2); border-radius: 12px; padding: 8px; }
+"""
+def cpu_times():
+    f = open("/proc/stat").readline().split()[1:]
+    v = list(map(int, f)); idle = v[3] + v[4]; return idle, sum(v)
+def mem():
+    d = {}
+    for l in open("/proc/meminfo"):
+        k, v = l.split(":"); d[k] = int(v.split()[0])
+    t = d["MemTotal"]; a = d["MemAvailable"]; return (t - a) / 1048576, t / 1048576
+def net():
+    rx = 0
+    for l in list(open("/proc/net/dev"))[2:]:
+        n, r = l.split(":"); 
+        if n.strip() != "lo": rx += int(r.split()[0]) + int(r.split()[8])
+    return rx
+class Graph(Gtk.DrawingArea):
+    def __init__(self, color):
+        super().__init__(); self.data = [0] * 90; self.color = color; self.set_size_request(-1, 90)
+        self.connect("draw", self.draw)
+    def draw(self, w, cr):
+        W = w.get_allocated_width(); H = w.get_allocated_height(); r, g, b = self.color
+        n = len(self.data); step = W / (n - 1)
+        cr.move_to(0, H)
+        for i, v in enumerate(self.data): cr.line_to(i * step, H - v / 100.0 * (H - 6) - 3)
+        cr.line_to(W, H); cr.close_path()
+        import cairo
+        gr = cairo.LinearGradient(0, 0, 0, H); gr.add_color_stop_rgba(0, r, g, b, 0.45); gr.add_color_stop_rgba(1, r, g, b, 0.02)
+        cr.set_source(gr); cr.fill_preserve(); cr.new_path()
+        for i, v in enumerate(self.data):
+            (cr.move_to if i == 0 else cr.line_to)(i * step, H - v / 100.0 * (H - 6) - 3)
+        cr.set_source_rgba(r, g, b, 1); cr.set_line_width(2); cr.stroke()
+class Card(Gtk.Box):
+    def __init__(self, cap):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL); self.get_style_context().add_class("card")
+        c = Gtk.Label(label=cap, xalign=0); c.get_style_context().add_class("cap")
+        self.v = Gtk.Label(xalign=0); self.v.get_style_context().add_class("big")
+        self.u = Gtk.Label(xalign=0); self.u.get_style_context().add_class("unit")
+        self.pack_start(c, 0, 0, 0); self.pack_start(self.v, 0, 0, 0); self.pack_start(self.u, 0, 0, 0)
+    def set(self, v, u): self.v.set_text(v); self.u.set_text(u)
+class Win(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="System Monitor"); self.set_default_size(560, 400)
+        p = Gtk.CssProvider(); p.load_from_data(CSS)
+        Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), p, Gtk.STYLE_PROVIDER_PRIORITY_USER)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10); box.set_border_width(14); self.add(box)
+        row = Gtk.Box(spacing=10, homogeneous=True); box.pack_start(row, 0, 0, 0)
+        self.c = [Card("CPU"), Card("MEMORY"), Card("DISK"), Card("NETWORK")]
+        for c in self.c: row.pack_start(c, 1, 1, 0)
+        self.gc = Graph((0.0, 0.85, 1.0)); self.gm = Graph((0.16, 0.47, 1.0))
+        for t, g in (("CPU HISTORY", self.gc), ("MEMORY HISTORY", self.gm)):
+            f = Gtk.Box(orientation=Gtk.Orientation.VERTICAL); f.get_style_context().add_class("panel")
+            l = Gtk.Label(label=t, xalign=0); l.get_style_context().add_class("cap"); f.pack_start(l, 0, 0, 2); f.pack_start(g, 1, 1, 0)
+            box.pack_start(f, 1, 1, 0)
+        self.prev = cpu_times(); self.pn = (net(), time.time())
+        GLib.timeout_add(1000, self.tick); self.tick()
+    def tick(self):
+        i, t = cpu_times(); di, dt = i - self.prev[0], t - self.prev[1]; self.prev = (i, t)
+        cpu = 100 * (1 - di / dt) if dt else 0
+        u, tot = mem(); mp = 100 * u / tot
+        s = os.statvfs("/"); dtot = s.f_blocks * s.f_frsize / 2**30; dused = dtot - s.f_bavail * s.f_frsize / 2**30
+        n = net(); now = time.time(); rate = (n - self.pn[0]) * 8 / 1e6 / max(now - self.pn[1], .1); self.pn = (n, now)
+        self.c[0].set("%d%%" % cpu, "usage"); self.c[1].set("%.1f GB" % u, "of %.0f GB" % tot)
+        self.c[2].set("%.0f GB" % dused, "of %.0f GB" % dtot); self.c[3].set("%.1f Mb/s" % rate, "traffic")
+        for g, v in ((self.gc, cpu), (self.gm, mp)):
+            g.data = g.data[1:] + [v]; g.queue_draw()
+        return True
+w = Win(); w.connect("destroy", Gtk.main_quit); w.show_all(); Gtk.main()
